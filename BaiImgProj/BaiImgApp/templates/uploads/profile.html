@@ -1,0 +1,11 @@
+{% extends 'uploads/base.html' %}
+
+{% block content %}
+<h1>{{ user.username }}'s Profile</h1>
+<h2>Your Upload History</h2>
+{% for upload in uploads %}
+    <p>{{ upload.file.name }} - {{ upload.uploaded_at }} - <a href="{{ upload.file.url }}">Download</a></p>
+{% empty %}
+    <p>No uploads yet.</p>
+{% endfor %}
+{% endblock %}

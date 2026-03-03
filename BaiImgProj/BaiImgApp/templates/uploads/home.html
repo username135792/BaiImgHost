@@ -1,0 +1,17 @@
+{% extends 'uploads/base.html' %}
+
+{% block content %}
+<h1>Upload File</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="file" required>
+    <button type="submit">Upload</button>
+</form>
+
+<h2>Recent Uploads</h2>
+{% for file in files %}
+    <p>{{ file.file.name }} - {{ file.uploaded_at }}</p>
+{% empty %}
+    <p>No files yet.</p>
+{% endfor %}
+{% endblock %}

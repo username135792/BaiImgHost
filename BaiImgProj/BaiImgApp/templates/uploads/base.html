@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Upload Site</title>
+</head>
+<body>
+    {% include 'uploads/header.html' %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+    {% include 'uploads/footer.html' %}
+</body>
+</html>

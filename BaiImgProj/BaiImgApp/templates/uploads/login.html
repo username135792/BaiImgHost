@@ -1,0 +1,12 @@
+{% extends 'uploads/base.html' %}
+
+{% block content %}
+<h1>Login</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Username: <input type="text" name="username" required></p>
+    <p>Password: <input type="password" name="password" required></p>
+    <button type="submit">Login</button>
+</form>
+<p>No account? <a href="/register/">Register</a></p>
+{% endblock %}
